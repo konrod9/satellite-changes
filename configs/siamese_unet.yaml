@@ -1,0 +1,38 @@
+# Experiment: Siamese U-Net on 256x256 crops of LEVIR-CD
+experiment:
+  name: levir_siamese_unet
+  seed: 42
+
+data:
+  raw_dir: data/raw/LEVIR-CD
+  processed_dir: data/processed
+  patch_size: 256
+  patches_per_image: 8        # 8 of 16 non-overlapping tiles, chosen deterministically
+  num_workers: 4
+  splits: [train, val, test]
+
+model:
+  name: siamese_unet
+  base_channels: 32           # encoder widths: 32, 64, 128, 256; bottleneck 512
+  in_channels: 3
+  out_channels: 1
+
+training:
+  epochs: 30
+  batch_size: 8
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: AdamW
+  scheduler: cosine
+  dice_weight: 1.0
+  amp: true
+  val_interval: 1
+
+inference:
+  threshold: 0.5
+  num_examples: 8
+
+paths:
+  weights_dir: weights
+  outputs_dir: outputs
+  predictions_dir: results/predictions

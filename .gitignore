@@ -1,0 +1,18 @@
+# Environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Data (downloaded separately, see README)
+data/
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Training artefacts that are regenerated
+outputs/config_used.yaml
